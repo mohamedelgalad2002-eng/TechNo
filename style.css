@@ -1,0 +1,183 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+
+:root {
+    --bg-dark: #878472;
+    --accent: #a69388;
+    --card-bg: rgba(133, 141, 152, 0.8);
+    --text-white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* --- Professional Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 600px;
+    padding: 10px;
+    background: rgba(18, 18, 17, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #798087;
+}
+
+.logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+.logo span { color: var(--accent); }
+/* التحكم في حجم وشكل الروابط */
+.nav-links a {
+    font-size: 1.5rem;          /* كبّرنا الحجم (1.5rem يعني أكبر من العادي بكتير) */
+    font-weight: bold;          /* خليناه سميك عشان يظهر */
+    color: #a89f94;             /* لون التوهج */
+    text-decoration: none;      /* شلنا الخط اللي تحت الكلام */
+    margin: 0 15px;             /* مسافة بين الكلمتين */
+    transition: 0.3s;           /* حركة ناعمة عند الوقوف بالماوس */
+}
+
+/* تأثير لما تقف بالماوس عليهم */
+.nav-links a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #141616;
+}
+.hero {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.hero h1 { font-size: 3rem; margin-bottom: 20px; }
+.main-btn {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.4s;
+    font-weight: bold;
+}
+.main-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
+
+/* --- Grid Products --- */
+.container { padding: 50px; }
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.tech-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #30363d;
+    transition: 0.3s;
+}
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+
+/* --- Tables (For Specs) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--card-bg);
+}
+
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #30363d; }
+th { color: var(--accent); }
+
+/* --- Contact Form --- */
+.form-wrapper { max-width: 500px; margin: 20px auto; padding: 20px; background: var(--card-bg); border-radius: 15px; }
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #0b0e14;
+    border: 1px solid #30363d;
+    color: white;
+    border-radius: 10px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* الكود ده عشان الصورة تكون في النص وكبيرة */
+.hero-img {
+    display: block;          
+    margin-left: auto;       
+    margin-right: auto;      
+    
+    width: 1400px;            /* ده الحجم اللي إنت عايزه، كبره أو صغره من هنا */
+    height: auto;            
+    
+    margin-top: 20px;        
+    margin-bottom: 20px;     
+    border-radius: 15px;     /* لو عايز جوانب الصورة تكون دائرية شوية */
+}/* تنسيق قسم التسجيل */
+.registration-section {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+    width: 100%;
+    max-width: 850px; /* عشان الفورم يكون صغير وشيك */
+    text-align: center;
+}
+
+.form-wrapper input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+}
+
+/* تنسيق كروت المقارنة (Data Grid) */
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* يخلي الكروت جنب بعض */
+    gap: 20px;
+    padding: 40px;
+    width: 100%;
+}
+
+.tech-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.tech-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}

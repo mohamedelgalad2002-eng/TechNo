@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova Login</title>
+    <link rel="stylesheet" href="style.css">
+    
+    
+
+    <style>
+        
+        .login-container { max-width: 400px; margin: 100px auto; padding: 30px; background: #222; border-radius: 15px; text-align: center; color: white; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #444; background: #333; color: white; }
+        button { width: 100%; padding: 10px; background: var(--accent, #ff4500); border: none; color: white; cursor: pointer; font-weight: bold; border-radius: 5px; }
+       
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>TechNova Login</h2>
+        <input type="text" id="userName" placeholder="Enter your name" required>
+        <select id="userRole">
+            <option value="Viewer">Viewer (View Specs)</option>
+            <option value="Contributor">Contributor (Add Device)</option>
+        </select>
+        <button onclick="login()">Enter Site</button>
+    </div>
+
+    <script>
+        function login() {
+            const name = document.getElementById("userName").value;
+            const role = document.getElementById("userRole").value;
+            
+            if(name) {
+                // حفظ بيانات المستخدم في المتصفح
+                localStorage.setItem("user", JSON.stringify({ name, role }));
+                window.location.href = "index.html"; 
+            } else {
+                alert("Please enter a name!");
+            }
+        }
+    </script>
+</body>
+</html>

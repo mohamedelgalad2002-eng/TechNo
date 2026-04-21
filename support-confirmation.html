@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Dashboard | TechNova</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* التنسيقات الخاصة بصفحة السجل */
+        .confirm-wrapper { 
+            max-width: 950px; 
+            margin: 60px auto; 
+            padding: 40px; 
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid var(--accent); 
+            border-radius: 20px; 
+            text-align: center;
+        }
+        .confirm-table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; }
+        .confirm-table th, .confirm-table td { padding: 14px 16px; border-bottom: 1px solid #2a2a2a; color: #fff; }
+        .confirm-table th { color: var(--accent); }
+        .btn-action { 
+            cursor: pointer; 
+            padding: 6px 12px; 
+            border: none; 
+            border-radius: 5px; 
+            color: white; 
+            font-weight: bold; 
+            transition: 0.3s; 
+        }
+        .pending-btn { background-color: #ff9800; }
+        .done-btn { background-color: #4caf50; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Tech<span>Nova</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </nav>
+
+    <div class="confirm-wrapper">
+        <h2> Messages</h2>
+        <p class="sub">inquiry about a device </p>
+
+        <table class="confirm-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Device</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="messages-body">
+                <tr><td colspan="6">جاري تحميل البيانات...</td></tr>
+            </tbody>
+        </table>
+
+        <a href="index.html" class="back-btn" style="margin-top: 30px;">← Back to Home</a>
+    </div>
+
+    <script>
+        // دالة تحديث الحالة في الداتا بيس
+        async function toggleStatus(id, currentStatus) {
+            const newStatus = (currentStatus === 'pending') ? 'Done' : 'pending';
+
+            try {
+                const response = await fetch(`http://localhost:3000/support_messages/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (response.ok) {
+                    fetchAllMessages(); // إعادة تحميل الجدول بعد التحديث
+                } else {
+                    alert("فشل التحديث!");
+                }
+            } catch (error) {
+                console.error("خطأ:", error);
+                alert("السيرفر لا يستجيب.");
+            }
+        }
+
+        // دالة جلب كل الرسائل
+        async function fetchAllMessages() {
+            const tableBody = document.getElementById("messages-body");
+            try {
+                const response = await fetch("http://localhost:3000/support_messages");
+                const messages = await response.json();
+
+                if (messages.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="6">لا توجد رسائل حالياً</td></tr>';
+                    return;
+                }
+
+                tableBody.innerHTML = messages.map(msg => `
+                    <tr>
+                        <td>${msg.name}</td>
+                        <td>${msg.email}</td>
+                        <td>${msg.device || '-'}</td>
+                        <td>${msg.message}</td>
+                        <td><strong>${msg.status || 'pending'}</strong></td>
+                        <td>
+                            <button class="btn-action ${msg.status === 'Done' ? 'done-btn' : 'pending-btn'}" 
+                                    onclick="toggleStatus('${msg.id}', '${msg.status}')">
+                                ${msg.status === 'Done' ? 'Undo' : 'Mark Done'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tableBody.innerHTML = '<tr><td colspan="6">فشل الاتصال بالسيرفر!</td></tr>';
+            }
+        }
+
+        // تشغيل الدالة عند تحميل الصفحة
+        fetchAllMessages();
+    </script>
+</body>
+</html>

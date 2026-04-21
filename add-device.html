@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <nav class="navbar">
+        <a href="index.html">Home</a>
+    </nav>
+    <section class="registration-section">
+        <div class="form-wrapper">
+            <h2>Register New Device</h2>
+            <form id="deviceForm">
+                <input type="text" id="userName" placeholder="Your Name" required>
+                <input type="text" id="deviceName" placeholder="Device Model" required>
+                <input type="text" id="procName" placeholder="Processor" required>
+                <input type="text" id="extraSpecs" placeholder="Battery/RAM" required>
+                <button type="submit" class="main-btn">Save to Specs</button>
+            </form>
+        </div>
+    </section>
+    <script src="API.js"></script>
+</body>
+</html>

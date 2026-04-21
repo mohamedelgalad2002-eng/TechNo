@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Tech Support</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+    </nav>
+
+    <div class="form-wrapper">
+        <h2>Expert Support</h2>
+        <form id="contactForm">
+            <input type="text" id="userName" placeholder="Your Name" required>
+            <input type="email" id="userEmail" placeholder="Your Email" required>
+
+            <!-- ✅ الخانة الجديدة: اسم الجهاز -->
+            <input type="text" id="deviceName" placeholder="Device Name (e.g. Samsung Galaxy S24)" required>
+
+            <textarea id="userMessage" placeholder="How can we help?" required></textarea>
+            <button type="submit" class="submit-btn">Send Transmission</button>
+        </form>
+    </div>
+
+    <script src="API.js"></script>
+</body>
+</html>
